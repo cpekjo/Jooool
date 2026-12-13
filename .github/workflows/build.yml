@@ -8,7 +8,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip autocartplus.zip
+      - name: Unzip source
+        run: unzip autocartplus.zip
+      - name: Fix asRotation error
+        run: sed -i 's/facing\.asRotation()/facing.getPositiveHorizontalDegrees()/g' autocartplus/src/main/java/com/autocartplus/AutoCartLogic.java
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
